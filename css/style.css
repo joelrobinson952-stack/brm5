@@ -91,3 +91,10 @@ button,input,select{font:inherit}button{cursor:pointer}
 .tree.flowchart .node.raid{border:1px dashed #a68d5a;background:#29251a;min-height:64px}
 .detail{position:relative;top:auto;width:100%;min-height:0}
 @media(max-width:980px){.mapbody{height:65vh;min-height:520px}.tree.flowchart{gap:24px;padding:20px}.tree.flowchart .lane{width:215px}}
+
+/* Visibility fix: keep SVG connectors above the map background and below cards */
+.tree.flowchart{isolation:isolate;position:relative}
+.tree.flowchart .edges{z-index:0;left:0;top:0;position:absolute;pointer-events:none;overflow:visible}
+.tree.flowchart .lane{z-index:1;position:relative}
+.tree.flowchart .node{position:relative;z-index:2;display:block;text-align:left;width:100%;cursor:pointer}
+.tree.flowchart .node .requires{white-space:normal}
