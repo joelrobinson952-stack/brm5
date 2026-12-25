@@ -98,3 +98,64 @@ button,input,select{font:inherit}button{cursor:pointer}
 .tree.flowchart .lane{z-index:1;position:relative}
 .tree.flowchart .node{position:relative;z-index:2;display:block;text-align:left;width:100%;cursor:pointer}
 .tree.flowchart .node .requires{white-space:normal}
+
+
+/* NYC dependency map — clean rounded flowchart cards */
+.workspace{display:flex;flex-direction:column;gap:16px}
+.mapcard{width:100%;border-radius:12px}
+.mapbody{height:calc(100vh - 275px);min-height:650px;max-height:1100px;overflow:auto;scrollbar-color:#536346 #101610;scroll-behavior:smooth}
+.tree.flowchart{position:relative;isolation:isolate;display:flex;align-items:flex-start;gap:58px;padding:34px 42px 60px;min-width:max-content;min-height:100%}
+.tree.flowchart .edges{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:visible}
+.tree.flowchart .edge{fill:none;stroke:#aab98a;stroke-width:2.2;opacity:.72;filter:drop-shadow(0 0 3px #91a56a55);transition:opacity .2s,stroke-width .2s}
+.tree.flowchart .edge-done{stroke:#c5d99a;stroke-width:2.8;opacity:.95}
+.tree.flowchart .lane{position:relative;z-index:1;width:260px;display:flex;flex-direction:column;gap:17px}
+.tree.flowchart .lane h3{position:sticky;top:0;z-index:3;min-height:44px;padding:10px 13px;border:1px solid #46543b;border-radius:10px;background:linear-gradient(135deg,#293725,#151d15);color:#d7e0c2;box-shadow:0 8px 18px #0008;font-size:10px;letter-spacing:.15em}
+.lane-index{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:9px;border-radius:7px;background:#91a56b20;border:1px solid #91a56b66;color:#c2d49a;font-size:9px}
+.tree.flowchart .node{position:relative;z-index:2;display:block;width:100%;min-height:82px;padding:13px 14px;border-radius:13px;text-align:left;color:#edf1e6;background:linear-gradient(145deg,#202a20,#141b15);border:1px solid #526248;border-left:5px solid var(--easy);box-shadow:0 7px 18px #0007;cursor:pointer;overflow:hidden;transform:translateZ(0);transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s,border-color .18s,background .18s,filter .18s}
+.tree.flowchart .node::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,#ffffff0a,transparent 48%);opacity:.6;pointer-events:none}
+.tree.flowchart .node:hover{transform:translateY(-3px) scale(1.018);border-color:#b4c68d;box-shadow:0 12px 24px #0009,0 0 0 1px #a6bc7b44;filter:brightness(1.12)}
+.tree.flowchart .node:active{transform:translateY(0) scale(.975);transition-duration:.07s}
+.tree.flowchart .node:focus-visible{outline:3px solid #c4d89a;outline-offset:3px}
+.tree.flowchart .node.selected{border-color:#d4e5a7;box-shadow:0 0 0 2px #b5ce8144,0 0 24px #a5c47735,0 9px 20px #0009;background:linear-gradient(145deg,#35452d,#1b271b);animation:node-select .32s ease-out}
+@keyframes node-select{0%{transform:scale(.965)}65%{transform:scale(1.025)}100%{transform:scale(1)}}
+.node-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.tree.flowchart .node .nname{position:relative;z-index:1;display:block;max-width:205px;font-size:13px;line-height:1.35;font-weight:800;letter-spacing:.005em}
+.node-check{flex:0 0 auto;color:#d8e9b3;font-size:14px;font-weight:900}
+.tree.flowchart .node .meta{position:relative;z-index:1;display:flex;align-items:center;gap:7px;margin-top:8px;color:#aab49f;font-size:9px;letter-spacing:.11em}
+.tree.flowchart .node .dot{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.tree.flowchart .node.easy{--tone:var(--easy);border-left-color:var(--easy);background:linear-gradient(145deg,#243624,#141d15)}
+.tree.flowchart .node.medium{--tone:var(--medium);border-left-color:var(--medium);background:linear-gradient(145deg,#382f1c,#1d1a12)}
+.tree.flowchart .node.hard{--tone:var(--hard);border-left-color:var(--hard);background:linear-gradient(145deg,#3b281d,#201712)}
+.tree.flowchart .node.extreme{--tone:var(--extreme);border-left-color:var(--extreme);background:linear-gradient(145deg,#3b2020,#211414)}
+.tree.flowchart .node.raid{border:2px dashed #b49a5e;border-left:5px dashed #b49a5e;border-radius:13px;background:linear-gradient(145deg,#332d1c,#1b1912)}
+.tree.flowchart .node.season{border-style:dashed;border-color:#8caeb1}
+.season-mark{margin-left:auto;color:#b5d6d8;font-size:8px}
+.tree.flowchart .node .requires{position:relative;z-index:1;display:block;margin-top:10px;padding-top:8px;border-top:1px solid #ffffff20;color:#b9c3ae;font-size:9px;line-height:1.45;letter-spacing:.02em;white-space:normal}
+.tree.flowchart .node .requires b{color:#d0d9bd;font-size:8px;letter-spacing:.13em;margin-right:4px}
+.tree.flowchart .node.done{opacity:.72;filter:saturate(.78)}
+.tree.flowchart .node.done .nname{text-decoration:line-through;text-decoration-color:#c5d99a88}
+.tree.flowchart .node.locked{opacity:.8}
+.detail{width:100%;position:relative;top:auto;border-radius:12px;overflow:hidden}
+.detail-pop .dhead{animation:detail-in .24s ease-out}
+@keyframes detail-in{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.dhead{background:linear-gradient(120deg,#253322,#111812);padding:22px 24px}
+.dhead h2{font-size:25px}
+.dcontent{padding:22px 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px}
+.dcontent section{margin:0;min-width:0}
+.dcontent section:nth-child(1),.dcontent section:nth-child(4),.dcontent section:nth-child(5),.dcontent section:nth-child(6){grid-column:span 1}
+.dcontent h4{font-size:10px}
+.reward{border-radius:9px;background:linear-gradient(145deg,#1d291d,#131a14);padding:12px}
+.chip{border-radius:8px;padding:7px 10px;transition:transform .15s,border-color .15s,background .15s}
+.chip.link:hover{transform:translateY(-2px);background:#273524;border-color:#b4c68d}
+.complete{grid-column:1/-1;border-radius:10px;padding:15px;transition:transform .15s,box-shadow .15s,background .15s}
+.complete:hover{transform:translateY(-2px);box-shadow:0 8px 18px #0006}
+.complete:active{transform:scale(.985)}
+.pill{border-radius:999px;padding:5px 10px}
+.pill.raid-pill{border-color:#b49a5e;color:#e1ca91}
+.toast{border-radius:999px;padding:12px 19px;opacity:0;transform:translate(-50%,12px);transition:opacity .2s,transform .2s;pointer-events:none;box-shadow:0 10px 28px #0009}
+.toast.show{display:block;opacity:1;transform:translate(-50%,0)}
+.maphead{border-radius:0;background:linear-gradient(90deg,#222d20,#121a13);padding:14px 18px}
+.legend{border-radius:0 0 12px 12px;padding:13px 18px}
+.legend span{display:flex;align-items:center;gap:5px}
+@media(max-width:980px){.mapbody{height:64vh;min-height:520px}.tree.flowchart{gap:40px;padding:25px}.tree.flowchart .lane{width:235px}.dcontent{grid-template-columns:1fr}.dcontent section{grid-column:1/-1}}
+@media(max-width:600px){.tree.flowchart{gap:30px;padding:18px}.tree.flowchart .lane{width:220px}.tree.flowchart .node{min-height:76px}.dcontent{padding:17px}.dhead{padding:18px}}
